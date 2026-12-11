@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arum Aliya Anjani | Full Stack Developer</title>
+<script>
+  if (sessionStorage.getItem('portfolio-splash-seen') === 'true') {
+    document.documentElement.classList.add('splash-seen');
+  }
+</script>
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="preloader" aria-hidden="true">
+  <div class="splash-glow" aria-hidden="true"></div>
+  <div class="splash-card">
+    <div class="splash-watermark" aria-hidden="true">WELCOME</div>
+    <div class="splash-left">
+      <div class="splash-pills">
+        <span class="sp-pill live"><i></i> SYSTEM READY</span>
+        <span class="sp-pill">PORTOFOLIO 2026</span>
+        <span class="sp-pill" id="splash-state">UI LOADING</span>
+      </div>
+      <h2 class="splash-title">Portofolio<br>Arum Aliya<br><span class="pink">Anjani</span></h2>
+      <p class="splash-desc">Mahasiswa Sistem Informasi yang mengembangkan aplikasi web, backend, dan mobile melalui proyek akademik.</p>
+
+      <div class="splash-status">
+        <div class="splash-status-head">
+          <span>LIVE STATUS</span>
+          <span id="loader-pct">00%</span>
+        </div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+      </div>
+
+      <div class="splash-chips">
+        <span>&lt;/&gt; CODE</span>
+        <span>PROFILE</span>
+        <span>SOURCE</span>
+      </div>
+
+      <button type="button" class="splash-domain" id="splash-enter">
+        <span class="sd-dot"></span>
+        <span>arum-aliya-anjani · Masuk</span>
+        <span class="sd-arrow">→</span>
+      </button>
+    </div>
+
+    <div class="splash-right">
+      <div class="sr-head">
+        <span>CORE UI</span>
+        <span class="sr-online">ONLINE</span>
+      </div>
+      <div class="connect-stage splash-connect-stage">
+        <div class="connect-wave w1"></div>
+        <div class="connect-wave w2"></div>
+        <div class="connect-ring r1"></div>
+        <div class="connect-ring r2"></div>
+        <button type="button" class="connect-core splash-connect-core" id="splash-core-btn">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+          </svg>
+          <span>OPEN TO CONNECT</span>
+        </button>
+        <div class="connect-float cf1"><i></i> Magang</div>
+        <div class="connect-float cf2"><i></i> Full Stack · API</div>
+        <div class="connect-float cf3"><i></i> Portfolio 2026</div>
+      </div>
+      <div class="sr-stats">
+        <div class="sr-stat">
+          <small>PROJECTS</small>
+          <strong>05</strong>
+          <span>Tersedia</span>
+        </div>
+        <div class="sr-stat">
+          <small>IPK</small>
+          <strong>3,82</strong>
+          <span>Stabil</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BACKGROUND LAYERS -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="aurora-wrap" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+</div>
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"><span id="cursor-label"></span></div>
+
+<!-- TOP PROGRESS -->
+<div id="progress"></div>
+
+<!-- NAVBAR -->
+<header class="nav">
+  <button class="menu-btn" aria-label="Buka menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-controls">
+    <nav id="menu">
+      <div class="nav-indicator" aria-hidden="true"></div>
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#portofolio">Portofolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode terang" aria-pressed="false" title="Aktifkan mode terang">
+      <span class="theme-toggle-icon" aria-hidden="true">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg>
+      </span>
+    </button>
+    <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English" title="Switch to English">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+      <span class="language-toggle-label">ID</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ==================== HOME ==================== -->
+<section id="home" class="hero">
+  <div class="hero-text">
+    <p class="chip reveal">
+      <span class="pulse-dot"></span>
+      Tersedia untuk magang
+    </p>
+    <h1 class="hero-title reveal">
+      <span class="line-mask"><span class="line-inner">Full Stack</span></span>
+      <span class="line-mask"><span class="line-inner"><span class="pink" id="typing-role">Developer</span><span class="typing-cursor"></span></span></span>
+    </h1>
+    <p class="lead reveal">Menghubungkan logika backend dan antarmuka menjadi pengalaman digital yang utuh.</p>
+    <p class="hero-desc reveal">Halo, saya <strong>Ayaa</strong>! Saya mahasiswa Sistem Informasi yang suka ngulik aplikasi sambil dengerin musik dan gampang nyambung sama orang baru.</p>
+
+    <div class="actions reveal">
+      <a class="btn primary magnetic" href="#portofolio" data-cursor="EXPLORE">
+        <span>Lihat Portofolio</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="btn magnetic" href="assets/documents/CV_Arum_Aliya_Anjani.pdf" download data-cursor="DOWNLOAD">
+        <span>Download CV</span>
+      </a>
+      <a class="btn magnetic" href="#contact" data-cursor="HELLO">
+        <span>Hubungi Saya</span>
+      </a>
+    </div>
+
+    <ul class="stats reveal">
+      <li class="stat-card" data-tilt>
+        <b data-count="5">5</b>
+        <span>Proyek</span>
+      </li>
+      <li class="stat-card" data-tilt>
+        <b data-count="3.82" data-comma="true">3,82</b>
+        <span>IPK / 4,00</span>
+      </li>
+      <li class="stat-card" data-tilt>
+        <b data-count="2">2</b>
+        <span>Periode organisasi</span>
+      </li>
+      <li class="stat-card" data-tilt>
+        <b data-count="5">5</b>
+        <span>Sertifikasi</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 3D INTERACTIVE ORBITAL CORE -->
+  <div class="portrait-wrap reveal-right" aria-hidden="true">
+    <div class="portrait" id="hero-orb">
+      <div class="orbit-plane p1"><div class="ring"></div></div>
+      <div class="orbit-plane p2"><div class="ring2"></div></div>
+      <div class="orbit-plane p3"><div class="ring3"></div></div>
+      <div class="core-glow"></div>
+      <div class="photo">
+        <img src="assets/images/profile.jpg" alt="Arum Aliya Anjani">
+      </div>
+      <span class="tag t1" data-depth="24">PHP</span>
+      <span class="tag t2" data-depth="36">Laravel</span>
+      <span class="tag t3" data-depth="28">React</span>
+      <span class="tag t4" data-depth="32">Flutter</span>
+    </div>
+  </div>
+</section>
+
+<!-- INFINITE TECH MARQUEE -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-content">
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="">PHP</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="">Laravel</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="">React</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="">Flutter</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" alt="">Dart</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="">MySQL</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="">Docker</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/openapi/openapi-original.svg" alt="">REST API</span><i>✦</i>
+    </div>
+    <div class="marquee-content">
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="">PHP</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="">Laravel</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="">React</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="">Flutter</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" alt="">Dart</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="">MySQL</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="">Docker</span><i>✦</i>
+      <span class="marquee-tech"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/openapi/openapi-original.svg" alt="">REST API</span><i>✦</i>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about" class="section">
+  <div class="section-head reveal">
+    <span class="eyebrow">01 / PROFILE</span>
+    <h2>Tentang saya</h2>
+  </div>
+
+  <div class="grid two spotlight-grid">
+    <article class="card spotlight-card reveal-left" data-tilt>
+      <div class="card-head">
+        <h3>Profil</h3>
+      </div>
+      <dl>
+        <dt>Nama</dt><dd>Arum Aliya Anjani</dd>
+        <dt>Pendidikan</dt><dd>D3 Sistem Informasi, Politeknik Negeri Padang</dd>
+        <dt>Periode</dt><dd>2024 – sekarang · IPK 3,82 / 4,00</dd>
+        <dt>Lokasi</dt>
+        <dd class="location-list"><span>Batusangkar, Sumatera Barat</span><span>Kota Jambi, Jambi</span></dd>
+        <dt>Target</dt><dd class="pink">Full Stack Developer Intern</dd>
+      </dl>
+    </article>
+
+    <article class="card spotlight-card reveal-right" data-tilt>
+      <div class="card-head">
+        <h3>Ringkasan</h3>
+        <span class="badge-mono">FOCUS</span>
+      </div>
+      <p>Ketertarikan saya pada rekayasa aplikasi web mendorong saya mengembangkan backend dengan PHP dan Laravel. Saya menerapkan arsitektur monolitik berbasis MVC dan Service Layer, serta mengelola integrasi basis data.</p>
+      <p class="muted">Di frontend, saya membangun antarmuka dengan Blade, Bootstrap, dan React, lalu mengintegrasikannya dengan API. Dalam proyek hybrid Lapak Jajanan, saya berkontribusi pada web pemesanan pelanggan dan aplikasi operasional Android berbasis Flutter. Saat ini, saya memperdalam microservices dan API Gateway melalui proyek e-commerce individu yang masih saya kembangkan, dengan Docker Compose untuk menjalankan layanan.</p>
+    </article>
+  </div>
+
+  <!-- ADAPTIVE SKILL FOLDERS -->
+  <div class="sub-header reveal">
+    <div>
+      <h3 class="sub">Keahlian teknis</h3>
+      <p class="muted small-note">Urutan keahlian di tiap folder dimulai dari yang paling saya kuasai.</p>
+    </div>
+    <button class="btn-ghost" id="toggle-all-folders" type="button">Buka Semua Folder</button>
+  </div>
+
+  <div class="folder-grid" id="skill-folders">
+    <!-- Folder 1 -->
+    <div class="afolder reveal is-open" data-accent="pink">
+      <div class="afolder-tab"><span>01</span> Bahasa</div>
+      <div class="afolder-body">
+        <div class="afolder-head">
+          <div class="afolder-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div>
+            <h4>Bahasa</h4>
+            <small>6 teknologi</small>
+          </div>
+          <span class="afolder-chev">▾</span>
+        </div>
+        <div class="afolder-content">
+          <p class="pills">
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" loading="lazy">PHP</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" alt="" loading="lazy">Dart</i>
+            <i class="dim"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy">Python<span class="skill-level">Dasar</span></i>
+            <i class="dim"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy">Java<span class="skill-level">Dasar</span></i>
+            <i class="dim"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" alt="" loading="lazy">Kotlin<span class="skill-level">Dasar</span></i>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Folder 2 -->
+    <div class="afolder reveal is-open" data-accent="violet">
+      <div class="afolder-tab"><span>02</span> Framework</div>
+      <div class="afolder-body">
+        <div class="afolder-head">
+          <div class="afolder-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div>
+            <h4>Framework &amp; frontend</h4>
+            <small>8 teknologi</small>
+          </div>
+          <span class="afolder-chev">▾</span>
+        </div>
+        <div class="afolder-content">
+          <p class="pills">
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" loading="lazy">Laravel</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="" loading="lazy">Flutter</i>
+            <i class="dim"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/codeigniter/codeigniter-plain.svg" alt="" loading="lazy">CodeIgniter</i>
+            <i class="dim"><img class="skill-logo invert-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" alt="" loading="lazy">Flask</i>
+            <i class="dim"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy">HTML</i>
+            <i class="dim"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy">CSS</i>
+            <i class="dim"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" alt="" loading="lazy">Bootstrap</i>
+            <i class="dim"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy">Tailwind</i>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Folder 3 -->
+    <div class="afolder reveal is-open" data-accent="cyan">
+      <div class="afolder-tab"><span>03</span> Architecture</div>
+      <div class="afolder-body">
+        <div class="afolder-head">
+          <div class="afolder-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          </div>
+          <div>
+            <h4>Backend</h4>
+            <small>5 konsep</small>
+          </div>
+          <span class="afolder-chev">▾</span>
+        </div>
+        <div class="afolder-content">
+          <p class="pills">
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/doctrine/doctrine-original.svg" alt="" loading="lazy">MVC</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="" loading="lazy">Service Layer</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/json/json-original.svg" alt="" loading="lazy">CRUD</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/openapi/openapi-original.svg" alt="" loading="lazy">REST API</i>
+            <i class="dim"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg" alt="" loading="lazy">Microservices</i>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Folder 4 -->
+    <div class="afolder reveal" data-accent="pink">
+      <div class="afolder-tab"><span>04</span> Storage</div>
+      <div class="afolder-body">
+        <div class="afolder-head">
+          <div class="afolder-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <div>
+            <h4>Database</h4>
+            <small>3 sistem</small>
+          </div>
+          <span class="afolder-chev">▾</span>
+        </div>
+        <div class="afolder-content">
+          <p class="pills">
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" loading="lazy">MySQL</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="" loading="lazy">MongoDB</i>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Folder 5 -->
+    <div class="afolder reveal" data-accent="violet">
+      <div class="afolder-tab"><span>05</span> DevOps</div>
+      <div class="afolder-body">
+        <div class="afolder-head">
+          <div class="afolder-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div>
+            <h4>Tools</h4>
+            <small>9 tools</small>
+          </div>
+          <span class="afolder-chev">▾</span>
+        </div>
+        <div class="afolder-content">
+          <p class="pills">
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" loading="lazy">VS Code</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy">Git</i>
+            <i><img class="skill-logo invert-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" loading="lazy">GitHub</i>
+            <i><img class="skill-logo" src="https://cdn.simpleicons.org/laragon/0E83CD" alt="" loading="lazy">Laragon</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/composer/composer-original.svg" alt="" loading="lazy">Composer</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/npm/npm-original-wordmark.svg" alt="" loading="lazy">npm</i>
+            <i class="dim"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/insomnia/insomnia-original.svg" alt="" loading="lazy">Insomnia</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg" alt="" loading="lazy">Android Studio</i>
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" loading="lazy">Docker</i>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Folder 6 -->
+    <div class="afolder reveal" data-accent="cyan">
+      <div class="afolder-tab"><span>06</span> UI/UX</div>
+      <div class="afolder-body">
+        <div class="afolder-head">
+          <div class="afolder-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+          </div>
+          <div>
+            <h4>Desain</h4>
+            <small>1 tool utama</small>
+          </div>
+          <span class="afolder-chev">▾</span>
+        </div>
+        <div class="afolder-content">
+          <p class="pills">
+            <i><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" loading="lazy">Figma</i>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <h3 class="sub reveal">Organisasi: FORMA-PNPTD</h3>
+  <p class="muted small-note reveal">Forum Mahasiswa Politeknik Negeri Padang PSDKU Tanah Datar</p>
+  <div class="timeline" id="org-timeline">
+    <div class="timeline-progress" aria-hidden="true"></div>
+    <details open class="reveal">
+      <summary>
+        <span class="tl-node" aria-hidden="true"></span>
+        <span>2025</span> Sekretaris Umum
+        <em class="tl-arrow">▾</em>
+      </summary>
+      <ul>
+        <li>Sekretaris &amp; Koordinator Lapangan, Festival Tri Arena (antar kampus dan SMA se-Tanah Datar).</li>
+        <li>Moderator &amp; Koordinator Acara, LDK Next-Gen FORMA-PNPTD 2025.</li>
+        <li>Sekretaris &amp; Bendahara, Arak-arakan Wisuda Prodi SI Angkatan 2022 (Wisuda ke-70, 2025).</li>
+        <li>Komisi Disiplin, PKKMB GEMA PSDKU Tanah Datar 2025.</li>
+        <li>Wakil Bendahara, PKTOS semester genap dan ganjil 2025.</li>
+      </ul>
+    </details>
+    <details class="reveal">
+      <summary>
+        <span class="tl-node" aria-hidden="true"></span>
+        <span>2024</span> Sekretaris II
+        <em class="tl-arrow">▾</em>
+      </summary>
+      <ul>
+        <li>Sekretaris &amp; MC, Turnamen Badminton FORMA-PNPTD Cup.</li>
+        <li>Sekretaris &amp; MC, Festival Karya Inovatif PSDKU Tanah Datar (antar kampus).</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- CERTIFICATIONS & AWARDS -->
+  <h3 class="sub reveal">Sertifikasi &amp; prestasi</h3>
+  <div class="grid three spotlight-grid">
+    <button class="card cert holo-card reveal" data-cursor="VIEW" data-t="HCIA-Datacom V1.0" data-m="Huawei ICT Academy · 23 Januari 2026" data-file="assets/certificates/hcia-datacom-v1.jpg">
+      <span class="cert-badge">NETWORKING</span>
+      <b>HCIA-Datacom V1.0</b>
+      <small>Huawei ICT Academy · Jan 2026</small>
+    </button>
+    <button class="card cert holo-card reveal" data-cursor="VIEW" data-t="AWS Academy Cloud Foundations" data-m="AWS Academy · 20 jam · 18 Juni 2026" data-file="assets/certificates/aws-cloud-foundations.jpg">
+      <span class="cert-badge">CLOUD</span>
+      <b>AWS Cloud Foundations</b>
+      <small>AWS Academy · Jun 2026</small>
+    </button>
+    <button class="card cert holo-card reveal" data-cursor="VIEW" data-t="AWS Academy Cloud Architecting" data-m="AWS Academy · 60 jam · 2 Juli 2026" data-file="assets/certificates/aws-cloud-architecting.jpg">
+      <span class="cert-badge">ARCHITECTURE</span>
+      <b>AWS Cloud Architecting</b>
+      <small>AWS Academy · Jul 2026</small>
+    </button>
+    <button class="card cert holo-card reveal" data-cursor="VIEW" data-t="Overview of AI" data-m="Huawei ICT Academy · 12 November 2026" data-file="assets/certificates/huawei-overview-ai.jpg">
+      <span class="cert-badge">AI</span>
+      <b>Overview of AI</b>
+      <small>Huawei ICT Academy · Nov 2026</small>
+    </button>
+    <button class="card cert holo-card reveal" data-cursor="VIEW" data-t="HCIA-Security V4.0" data-m="Huawei ICT Academy · 24 November 2026" data-file="assets/certificates/hcia-security-v4.png">
+      <span class="cert-badge">SECURITY</span>
+      <b>HCIA-Security V4.0</b>
+      <small>Huawei ICT Academy · Nov 2026</small>
+    </button>
+  </div>
+  <ul class="awards">
+    <li><span class="award-icon">🏆</span> Juara 1 Monolog PEKSIMIKA PNP 2026</li>
+    <li><span class="award-icon">🎖</span> Finalis PEKSIDA Sumbar 2026</li>
+    <li><span class="award-icon">🎖</span> Finalis Bujang Gadis Jambi 2023</li>
+  </ul>
+</section>
+
+<!-- ==================== MUSIC ==================== -->
+<section id="music" class="section">
+  <div class="section-head reveal">
+    <span class="eyebrow">MUSIC / SPOTIFY</span>
+    <h2>Musik yang menemani</h2>
+    <p class="muted">Playlist pilihan saya di Spotify.</p>
+  </div>
+  <div class="spotify-embed reveal">
+    <iframe
+      title="Playlist Spotify Arum"
+      src="https://open.spotify.com/embed/playlist/0afbbOpWDwXc8Qf7Jfztlh?utm_source=generator&theme=0"
+      width="100%"
+      height="352"
+      loading="lazy"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </div>
+</section>
+
+<!-- ==================== PORTOFOLIO ==================== -->
+<section id="portofolio" class="section">
+  <div class="section-head reveal">
+    <span class="eyebrow">02 / PORTOFOLIO</span>
+    <h2>Karya dan Project</h2>
+    <p class="muted">Berbagai project yang saya kembangkan selama belajar dan mengeksplorasi teknologi, mulai dari aplikasi web, backend, mobile, hingga sistem informasi geografis.</p>
+    <a class="btn feedback-jump" href="#portfolio-feedback-section">Lihat &amp; beri komentar <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <div class="proj-grid" id="projects"></div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact" class="section contact">
+  <div class="contact-layout">
+    <div class="contact-left">
+      <div class="section-head reveal">
+        <span class="eyebrow">03 / LET'S CONNECT</span>
+        <h2>Let’s build something extraordinary.</h2>
+        <p class="lead">Saya terbuka untuk magang, kolaborasi, dan pengalaman baru di dunia pengembangan teknologi.</p>
+      </div>
+
+      <div class="actions reveal">
+        <a class="btn primary magnetic" href="mailto:arlyan.ayaaa@gmail.com" data-cursor="MAIL">
+          <span>Kirim email</span>
+        </a>
+        <a class="btn magnetic" href="https://wa.me/6288212583242" target="_blank" rel="noopener" data-cursor="CHAT">
+          <span>WhatsApp</span>
+        </a>
+        <a class="btn magnetic" href="https://github.com/Alyaaa034" target="_blank" rel="noopener" data-cursor="GITHUB">
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <dl class="card info spotlight-card reveal">
+        <dt>Email</dt>
+        <dd><button class="copy-btn" data-copy="arlyan.ayaaa@gmail.com" data-cursor="COPY">arlyan.ayaaa@gmail.com <span class="copy-hint">Salin</span></button></dd>
+        <dt>WhatsApp</dt>
+        <dd><button class="copy-btn" data-copy="+6288212583242" data-cursor="COPY">+62 882-1258-3242 <span class="copy-hint">Salin</span></button></dd>
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/Alyaaa034" target="_blank" rel="noopener">github.com/Alyaaa034</a></dd>
+        <dt>Lokasi</dt>
+        <dd class="location-list"><span>Batusangkar, Sumatera Barat</span><span>Kota Jambi, Jambi</span></dd>
+      </dl>
+    </div>
+
+    <div class="contact-visual reveal-right" aria-hidden="true">
+      <div class="connect-stage">
+        <div class="connect-wave w1"></div>
+        <div class="connect-wave w2"></div>
+        <div class="connect-ring r1"></div>
+        <div class="connect-ring r2"></div>
+        <div class="connect-core">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+          </svg>
+          <span>OPEN TO CONNECT</span>
+        </div>
+        <div class="connect-float cf1"><i></i> Magang</div>
+        <div class="connect-float cf2"><i></i> Full Stack · API · Web</div>
+        <div class="connect-float cf3"><i></i> Batusangkar · Kota Jambi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PUBLIC PORTFOLIO COMMENTS ==================== -->
+<section id="portfolio-feedback-section" class="section portfolio-comments">
+  <div class="section-head reveal">
+    <span class="eyebrow">GUESTBOOK / PUBLIC FEEDBACK</span>
+    <h2>Buka percakapan</h2>
+    <p class="muted">Ada sesuatu yang ingin disampaikan? Tinggalkan komentar di sini.</p>
+  </div>
+
+  <div class="comments-layout">
+    <form id="portfolio-feedback" class="comment-form reveal-left">
+      <h3>Tulis komentar</h3>
+      <p class="muted">Nama dan komentar akan tampil secara publik. Jangan cantumkan informasi pribadi.</p>
+      <label for="feedback-name">Nama
+        <input id="feedback-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+      </label>
+      <label for="feedback-message">Komentar
+        <textarea id="feedback-message" name="message" rows="5" maxlength="1000" required></textarea>
+      </label>
+      <div class="comment-honeypot" aria-hidden="true">
+        <label for="feedback-website">Website
+          <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </label>
+      </div>
+      <button class="btn primary magnetic" type="submit" data-cursor="SEND">Publikasikan komentar <span aria-hidden="true">↗</span></button>
+    </form>
+
+    <div class="comments-feed reveal-right">
+      <div class="comments-feed-heading">
+        <h3>Pesan terbaru</h3>
+        <span id="portfolio-comment-count" class="comment-count">0</span>
+      </div>
+      <p id="portfolio-feedback-status" class="feedback-status" role="status" aria-live="polite">Memuat komentar...</p>
+      <ul id="portfolio-comment-list" class="comment-list"></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- BACK TO TOP RING -->
+<button id="back-top" aria-label="Kembali ke atas" data-cursor="TOP">
+  <svg viewBox="0 0 44 44">
+    <circle class="bt-track" cx="22" cy="22" r="19"></circle>
+    <circle class="bt-ring" cx="22" cy="22" r="19"></circle>
+  </svg>
+  <span>↑</span>
+</button>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<footer class="reveal">Portofolio oleh Arum Aliya Anjani.</footer>
+
+<dialog id="cert-modal">
+  <span class="cert-badge">SERTIFIKASI</span>
+  <h3 id="cm-t"></h3>
+  <p id="cm-m" class="muted"></p>
+  <div id="cm-preview" class="cert-preview"></div>
+  <button class="btn magnetic" id="cm-x">Tutup</button>
+</dialog>
+
+<script src="js/projects-data.js"></script>
+<script src="js/site-effects.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/script.js"></script>
+<script src="js/localization.js"></script>
+</body>
+</html>

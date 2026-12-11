@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail Project | Arum Aliya Anjani</title>
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="aurora-wrap" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+</div>
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"><span id="cursor-label"></span></div>
+<div id="progress"></div>
+
+<header class="nav">
+  <a href="index.html#home" class="logo magnetic" data-cursor="HOME" aria-label="Beranda">
+    <span class="logo-mark">AA</span>
+    <span class="logo-text">Arum<span class="pink">.</span></span>
+  </a>
+  <button class="menu-btn" aria-label="Buka menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-controls">
+    <nav id="menu">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#portofolio" class="active">Portofolio</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode terang" aria-pressed="false" title="Aktifkan mode terang">
+      <span class="theme-toggle-icon" aria-hidden="true">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg>
+      </span>
+    </button>
+    <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English" title="Switch to English">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+      <span class="language-toggle-label">ID</span>
+    </button>
+  </div>
+</header>
+
+<main class="detail-main" id="detail-root"></main>
+
+<footer>Dirancang &amp; dikembangkan oleh Arum Aliya Anjani.</footer>
+
+<script src="js/projects-data.js"></script>
+<script src="js/site-effects.js"></script>
+<script src="js/project-detail.js"></script>
+<script src="js/localization.js"></script>
+</body>
+</html>
