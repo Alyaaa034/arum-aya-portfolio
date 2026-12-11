@@ -371,9 +371,9 @@
         </div>
         <div class="gallery-carousel" id="gallery-carousel">
           <div class="gallery-track" id="gallery-track">
-            ${project.gallery.map(g => `
+              ${project.gallery.map(g => `
               <figure class="gallery-slide">
-                <img src="${g.src}" alt="${g.caption}">
+                  <img src="${g.src}" alt="${g.caption}">
               </figure>
             `).join('')}
           </div>
@@ -654,7 +654,6 @@
     let activeScreenshots = [];
     let activeScreenshotIndex = 0;
     let viewerZoom = 1;
-
     const setViewerZoom = zoom => {
       viewerZoom = Math.min(3, Math.max(0.5, Math.round(zoom * 100) / 100));
       const centerX = (viewerFrame.scrollLeft + viewerFrame.clientWidth / 2) / viewerFrame.scrollWidth;
@@ -735,6 +734,7 @@
     const gProg = $('#g-prog');
     const dots = $$('.gallery-dot');
     const carousel = $('#gallery-carousel');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cur = 0;
     let paused = false;
     let elapsed = 0;
@@ -770,9 +770,7 @@
       }
       requestAnimationFrame(tickGallery);
     };
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      requestAnimationFrame(tickGallery);
-    }
+    if (!reducedMotion) requestAnimationFrame(tickGallery);
   }
 
   // Scroll Reveal & Top Progress + TOC Scroll-Spy

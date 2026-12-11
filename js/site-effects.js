@@ -8,7 +8,7 @@
     const canvas = $('#bg-canvas');
     const context = canvas?.getContext('2d');
 
-    if (!canvas || !context || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!canvas || !context || isTouch || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
 
@@ -45,6 +45,7 @@
       alpha: Math.random() * .5 + .2,
     }));
 
+    let animationFrame = null;
     const draw = () => {
       context.clearRect(0, 0, width, height);
 
@@ -90,10 +91,33 @@
         }
       });
 
-      requestAnimationFrame(draw);
+      draw();
     };
 
-    draw();
+    const pauseForDialog = () => {
+      if (animationFrame === null) return;
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    };
+    const resumeAfterDialog = () => {
+      if (animationFrame !== null || document.hidden || document.querySelector('dialog[open]')) return;
+      animationFrame = requestAnimationFrame(draw);
+    };
+    const syncAnimation = () => {
+      const dialogOpen = Boolean(document.querySelector('dialog[open]'));
+      document.documentElement.classList.toggle('dialog-open', dialogOpen);
+      if (document.hidden || dialogOpen) {
+        pauseForDialog();
+      } else {
+        resumeAfterDialog();
+      }
+    };
+    const dialogObserver = new MutationObserver(syncAnimation);
+    dialogObserver.observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
+    document.addEventListener('visibilitychange', syncAnimation);
+    document.addEventListener('dialog-state-change', syncAnimation);
+
+    animationFrame = requestAnimationFrame(draw);
   };
 
   const initCustomCursor = () => {
@@ -109,23 +133,32 @@
     let ringY = 0;
     let pointerX = 0;
     let pointerY = 0;
+    let magneticElement = null;
+    let magneticBounds = null;
+    let cursorFrame = null;
+    let pointerInitialized = false;
 
     addEventListener('mousemove', event => {
       pointerX = event.clientX;
       pointerY = event.clientY;
-      dot.style.left = `${pointerX}px`;
-      dot.style.top = `${pointerY}px`;
 
-      const magnetic = event.target instanceof Element
+      const nextMagneticElement = event.target instanceof Element
         ? event.target.closest('.magnetic')
         : null;
-
-      if (magnetic) {
-        const bounds = magnetic.getBoundingClientRect();
-        const x = (event.clientX - bounds.left - bounds.width / 2) * .28;
-        const y = (event.clientY - bounds.top - bounds.height / 2) * .28;
-        magnetic.style.transform = `translate(${x}px, ${y}px)`;
+      if (nextMagneticElement !== magneticElement) {
+        if (magneticElement) magneticElement.style.transform = '';
+        magneticElement = nextMagneticElement;
+        magneticBounds = magneticElement?.getBoundingClientRect() ?? null;
       }
+
+      if (!pointerInitialized) {
+        ringX = pointerX;
+        ringY = pointerY;
+        pointerInitialized = true;
+        document.body.classList.add('cursor-ready');
+      }
+
+      if (cursorFrame === null) cursorFrame = requestAnimationFrame(updateCursor);
     }, { passive: true });
 
     document.addEventListener('mouseover', event => {
@@ -149,18 +182,41 @@
       }
       if (target.matches('.magnetic')) {
         target.style.transform = '';
+        if (magneticElement === target) {
+          magneticElement = null;
+          magneticBounds = null;
+        }
       }
     });
 
-    const followCursor = () => {
-      ringX += (pointerX - ringX) * .16;
-      ringY += (pointerY - ringY) * .16;
-      ring.style.left = `${ringX}px`;
-      ring.style.top = `${ringY}px`;
-      requestAnimationFrame(followCursor);
+    const setCursorPosition = (element, x, y) => {
+      element.style.setProperty('--cursor-x', `${x}px`);
+      element.style.setProperty('--cursor-y', `${y}px`);
     };
 
-    followCursor();
+    function updateCursor() {
+      cursorFrame = null;
+      const deltaX = pointerX - ringX;
+      const deltaY = pointerY - ringY;
+      ringX += deltaX * .16;
+      ringY += deltaY * .16;
+      setCursorPosition(dot, pointerX, pointerY);
+      setCursorPosition(ring, ringX, ringY);
+
+      if (magneticElement && magneticBounds) {
+        const x = (pointerX - magneticBounds.left - magneticBounds.width / 2) * .28;
+        const y = (pointerY - magneticBounds.top - magneticBounds.height / 2) * .28;
+        magneticElement.style.transform = `translate(${x}px, ${y}px)`;
+      }
+
+      if (Math.abs(deltaX) > .25 || Math.abs(deltaY) > .25) {
+        cursorFrame = requestAnimationFrame(updateCursor);
+      } else {
+        ringX = pointerX;
+        ringY = pointerY;
+        setCursorPosition(ring, ringX, ringY);
+      }
+    }
   };
 
   initAmbientCanvas();

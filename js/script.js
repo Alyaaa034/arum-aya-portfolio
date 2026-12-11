@@ -32,7 +32,7 @@
         p = 100;
         clearInterval(tick);
         if (splashState) splashState.textContent = 'READY';
-        setTimeout(closeSplash, 1100);
+        setTimeout(closeSplash, 600);
       }
       fill.style.width = p + '%';
       pct.textContent = String(p).padStart(2, '0') + '%';
@@ -128,8 +128,20 @@
       tlProg.style.height = (prog * 100) + '%';
     }
   };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => moveNavIndicator($('#menu a.active')));
+  let scrollUpdateScheduled = false;
+  const scheduleScrollUpdate = () => {
+    if (scrollUpdateScheduled) return;
+    scrollUpdateScheduled = true;
+    requestAnimationFrame(() => {
+      scrollUpdateScheduled = false;
+      onScroll();
+    });
+  };
+  addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+  addEventListener('resize', () => {
+    moveNavIndicator($('#menu a.active'));
+    scheduleScrollUpdate();
+  });
   onScroll();
 
   if (backTop) backTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
@@ -278,17 +290,43 @@
     certificatePreview.replaceChildren();
 
     const certificateFile = c.dataset.file;
+    const loadingMessage = document.createElement('p');
+    loadingMessage.className = 'cert-loading';
+    loadingMessage.setAttribute('role', 'status');
+    loadingMessage.textContent = 'Memuat sertifikat...';
+
     const image = document.createElement('img');
     image.className = 'cert-image-preview';
-    image.src = certificateFile;
+    image.decoding = 'async';
+    image.loading = 'eager';
+    image.fetchPriority = 'high';
     image.alt = `Sertifikat ${c.dataset.t}`;
-    certificatePreview.append(image);
+    const showLoadError = () => {
+      loadingMessage.textContent = 'Sertifikat gagal dimuat. Coba muat ulang halaman.';
+    };
+    if (typeof image.decode !== 'function') {
+      image.addEventListener('load', () => loadingMessage.remove(), { once: true });
+      image.addEventListener('error', showLoadError, { once: true });
+    }
+    certificatePreview.append(loadingMessage, image);
+    image.src = certificateFile;
+    if (typeof image.decode === 'function') {
+      image.decode().then(() => loadingMessage.remove(), showLoadError);
+    }
 
     modal.showModal();
+    document.documentElement.classList.add('dialog-open');
+    document.dispatchEvent(new Event('dialog-state-change'));
   }));
   $('#cm-x').addEventListener('click', () => modal.close());
   modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
-  modal.addEventListener('close', () => certificatePreview.replaceChildren());
+  modal.addEventListener('close', () => {
+    certificatePreview.replaceChildren();
+    if (!document.querySelector('dialog[open]')) {
+      document.documentElement.classList.remove('dialog-open');
+    }
+    document.dispatchEvent(new Event('dialog-state-change'));
+  });
 
   /* ── 10. COPY TO CLIPBOARD + TOAST ── */
   const toast = $('#toast');
